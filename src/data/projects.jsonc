@@ -38,15 +38,6 @@
   {
     "title": "Coming Soon",
     "description": "Coming Soon",
-    "from": "CSCI 4821 - GenAI for Software Engineering",
-    "dates": "Fall 2026",
-    "skills": ["Claude Code", "TypeScript"],
-    "button": "soon",
-    "link": ""
-  },
-  {
-    "title": "Coming Soon",
-    "description": "Coming Soon",
     "from": "CSCI 4521 - Applied Machine Learning",
     "dates": "Fall 2026",
     "skills": [],
@@ -80,15 +71,15 @@
     "button": "try",
     "link": "https://csci-4611-spring-2026.github.io/assignment-05-artistic-rendering-BenPullis/"
   },
-  {
-    "title": "So You Think Ants Can Dance",
-    "description": "An interactive animation project that brings dancing characters to life using Carnegie Mellon motion capture data. Features custom character models, skeletal animation, and smooth transitions between idle poses and user-selected dance moves. Built with TypeScript using hierarchical scene graphs and matrix transformations, and deployed to GitHub Pages through GitHub Actions.",
-    "from": "CSCI 4611 - Programming Graphics & Games",
-    "dates": "Spring 2026",
-    "skills": ["TypeScript", "Skeletal Animation", "Motion Capture", "Scene Graphs"],
-    "button": "try",
-    "link": "https://csci-4611-spring-2026.github.io/assignment-04-so-you-think-ants-can-dance-BenPullis/"
-  },
+  // {
+  //   "title": "So You Think Ants Can Dance",
+  //   "description": "An interactive animation project that brings dancing characters to life using Carnegie Mellon motion capture data. Features custom character models, skeletal animation, and smooth transitions between idle poses and user-selected dance moves. Built with TypeScript using hierarchical scene graphs and matrix transformations, and deployed to GitHub Pages through GitHub Actions.",
+  //   "from": "CSCI 4611 - Programming Graphics & Games",
+  //   "dates": "Spring 2026",
+  //   "skills": ["TypeScript", "Skeletal Animation", "Motion Capture", "Scene Graphs"],
+  //   "button": "try",
+  //   "link": "https://csci-4611-spring-2026.github.io/assignment-04-so-you-think-ants-can-dance-BenPullis/"
+  // },
   {
     "title": "A World Made of Drawings",
     "description": "An interactive world building program that turns mouse drawings into sky artwork, standing objects, and terrain with hills and valleys. Built with TypeScript using ray casting, intersection testing, and dynamic mesh editing, and deployed to GitHub Pages through GitHub Actions.",
@@ -98,24 +89,24 @@
     "button": "try",
     "link": "https://csci-4611-spring-2026.github.io/assignment-06-a-world-made-of-drawings-BenPullis/"
   },
-  {
-    "title": "Marble Racing",
-    "description": "A 3D racing game where players control a marble through obstacle filled tracks while competing against other marbles. Features simulated gravity, friction, collision handling, and camera-relative movement. Built with TypeScript and GopherGfx, using Node.js and npm for development, and deployed to GitHub Pages through GitHub Actions.",
-    "from": "CSCI 4611 - Programming Graphics & Games",
-    "dates": "Spring 2026",
-    "skills": ["TypeScript", "GopherGfx", "Physics"],
-    "button": "try",
-    "link": "https://csci-4611-spring-2026.github.io/assignment-02-marble-racing-BenPullis/"
-  },
-  {
-    "title": "Castle Defense",
-    "description": "A 2D tower defense game where players strategically place defensive blocks to protect a portal from incoming enemies. Features physics-based movement, sound effects, and collision detection. Built with TypeScript using Node.js and npm for development, and deployed to GitHub Pages through GitHub Actions.",
-    "from": "CSCI 4611 - Programming Graphics & Games",
-    "dates": "Spring 2026",
-    "skills": ["TypeScript", "Physics"],
-    "button": "try",
-    "link": "https://csci-4611-spring-2026.github.io/assignment-1-castle-defense-BenPullis/"
-  },
+  // {
+  //   "title": "Marble Racing",
+  //   "description": "A 3D racing game where players control a marble through obstacle filled tracks while competing against other marbles. Features simulated gravity, friction, collision handling, and camera-relative movement. Built with TypeScript and GopherGfx, using Node.js and npm for development, and deployed to GitHub Pages through GitHub Actions.",
+  //   "from": "CSCI 4611 - Programming Graphics & Games",
+  //   "dates": "Spring 2026",
+  //   "skills": ["TypeScript", "GopherGfx", "Physics"],
+  //   "button": "try",
+  //   "link": "https://csci-4611-spring-2026.github.io/assignment-02-marble-racing-BenPullis/"
+  // },
+  // {
+  //   "title": "Castle Defense",
+  //   "description": "A 2D tower defense game where players strategically place defensive blocks to protect a portal from incoming enemies. Features physics-based movement, sound effects, and collision detection. Built with TypeScript using Node.js and npm for development, and deployed to GitHub Pages through GitHub Actions.",
+  //   "from": "CSCI 4611 - Programming Graphics & Games",
+  //   "dates": "Spring 2026",
+  //   "skills": ["TypeScript", "Physics"],
+  //   "button": "try",
+  //   "link": "https://csci-4611-spring-2026.github.io/assignment-1-castle-defense-BenPullis/"
+  // },
   {
     "title": "Election Software",
     "description": "A command-line election tool that counts ballots from CSV files and determines the winners of Plurality, STV, and Multiple Vote elections. Features Droop quota calculation, fair tie-breaking, multi-file ballot uploads, and an audit report of every election. Built in C++ with Google Test, a Node.js and Express upload server, and Doxygen, by a four-person Agile team.",
@@ -127,7 +118,7 @@
   },
   {
     "title": "Contact Manager",
-    "description": "A command-line contact manager that stores names, phone numbers, and zip codes in named contact logs. Features a hash table with linked-list buckets for fast lookups, input validation, and saving and loading logs as both text and binary files. Built in C with manual memory management, compiled with gcc and Make, and verified against an automated test suite.",
+    "description": "A command-line contact manager that stores names, phone numbers, and zip codes in named contact logs. Features a hash table with linked list buckets for fast lookups, input validation, and saving and loading logs as both text and binary files. Built in C with manual memory management, compiled with gcc and Make, and verified against an automated test suite.",
     "from": "CSCI 2021 - Machine Architecture & Organization",
     "dates": "Fall 2024",
     "skills": ["C", "Memory Management", "File I/O", "Hash Tables", "Linked Lists"],
@@ -152,15 +143,15 @@
     "button": "code",
     "link": "https://github.com/BenPullis/Early-College-Projects/tree/main/Minesweeper_Project"
   },
-  {
-    "title": "Lisp Interpreter",
-    "description": "An interpreter for a subset of Lisp that reads programs from files and runs them, including a symbolic algebra equation solver. Features a lexical scanner, a recursive descent parser, environment-based evaluation, closures through lambda, and built-in primitives like define, if, car, cdr, and cons. Built in OCaml using modules, variant types, and functional programming.",
-    "from": "CSCI 2041 - Advanced Programming Principles",
-    "dates": "Fall 2024",
-    "skills": ["OCaml", "Parsing", "Closures", "Functional Programming"],
-    "button": "code",
-    "link": "https://github.com/BenPullis/lisp-interpreter"
-  },
+  // {
+  //   "title": "Lisp Interpreter",
+  //   "description": "An interpreter for a subset of Lisp that reads programs from files and runs them, including a symbolic algebra equation solver. Features a lexical scanner, a recursive descent parser, environment-based evaluation, closures through lambda, and built-in primitives like define, if, car, cdr, and cons. Built in OCaml using modules, variant types, and functional programming.",
+  //   "from": "CSCI 2041 - Advanced Programming Principles",
+  //   "dates": "Fall 2024",
+  //   "skills": ["OCaml", "Parsing", "Closures", "Functional Programming"],
+  //   "button": "code",
+  //   "link": "https://github.com/BenPullis/lisp-interpreter"
+  // },
   {
     "title": "Final Memo",
     "description": "Coming Soon",

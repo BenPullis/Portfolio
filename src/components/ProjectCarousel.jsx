@@ -2,16 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import CircularCarousel from "./CircularCarousel";
-import projects from "../data/projects.json";
+import projects from "../data/projects.jsonc";
 
 import "./ProjectCarousel.css";
 
-// Which project (0 = first in projects.json) starts in front of the carousel. 1 starts on the
+// Which project (0 = first in projects.jsonc) starts in front of the carousel. 1 starts on the
 // second project, which keeps the last one (Final Memo) further out of view to the left on load.
 const START_INDEX = 1;
 
 // The ring places each next item to the left of the one before it. Walking backwards through
-// projects.json from START_INDEX puts the file in left-to-right order instead, with
+// projects.jsonc from START_INDEX puts the file in left-to-right order instead, with
 // projects[START_INDEX] in front. If autoplay is turned on, it drifts left, so it plays them in order too.
 const ringOrder = projects.map((_, k) => projects[(((START_INDEX - k) % projects.length) + projects.length) % projects.length]);
 
@@ -35,7 +35,7 @@ const useCardWidth = () => {
   return width;
 };
 
-// The `button` field in projects.json picks one of these. Anything else (e.g. "none") shows no button.
+// The `button` field in projects.jsonc picks one of these. Anything else (e.g. "none") shows no button.
 // `disabled` buttons don't need a link and do nothing when clicked.
 const BUTTONS = {
   try: { label: "Try Me!", icon: "fa-solid fa-arrow-up-right-from-square" },
@@ -186,7 +186,7 @@ const ProjectPopup = ({ index, loop, onChange, onClose }) => {
   );
 };
 
-// The grid layout: every card at once, in projects.json order. Column count is set in ProjectCarousel.css.
+// The grid layout: every card at once, in projects.jsonc order. Column count is set in ProjectCarousel.css.
 const ProjectGrid = ({ onOpen }) => (
   <div className="container project-grid">
     {projects.map((project, i) => (
@@ -198,7 +198,7 @@ const ProjectGrid = ({ onOpen }) => (
 const ProjectCarousel = () => {
   // "carousel" or "grid". The page always opens on the carousel.
   const [layout, setLayout] = useState("carousel");
-  // Index in projects.json of the project open in the popup, or null when it's closed.
+  // Index in projects.jsonc of the project open in the popup, or null when it's closed.
   const [openIndex, setOpenIndex] = useState(null);
   if (projects.length === 0) return null;
   const isGrid = layout === "grid";

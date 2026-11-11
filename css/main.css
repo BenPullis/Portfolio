@@ -196,6 +196,10 @@ strong { color: var(--text); font-weight: 600; }
 .section__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
 .section__head .section__title { margin-bottom: 0; min-width: 0; }
 .section__head .section__title:not(.center)::after { flex: 0 1 auto; width: 260px; }
+/* Small help text right under a section title (see Projects). Put a `<p class="container section__hint muted">`
+   straight after the `.section__head` and the gap above it shrinks so the two read as one block. */
+.section__head:has(+ .section__hint) { margin-bottom: 0.6rem; }
+.section__hint { font-size: 0.95rem; margin-bottom: 2.5rem; }
 /* Centered title with a thin line on each side */
 .section__title--lined::before,
 .section__title--lined::after {

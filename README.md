@@ -95,7 +95,7 @@ Portfolio/
 │   │   └── ProjectCarousel.*   Project cards shown in the carousel
 │   └── data/
 │       ├── classes.json        Course list for the Classes section
-│       └── projects.json       Project card content
+│       └── projects.jsonc      Project card content (JSON with comments)
 └── public/                     Copied into the build as is
     └── assets/
         ├── BenPullis-Resume.pdf    Resume linked from the nav
@@ -105,7 +105,7 @@ Portfolio/
 
 [js/main.js](js/main.js) is one self-contained script, organized into commented blocks: theme, mobile nav, scroll effects, active nav link, typed roles, classes grid and filters, and the hero particle network.
 
-`main.js` imports the course list from [src/data/classes.json](src/data/classes.json). It's plain JavaScript, not React, but Vite lets it import JSON the same way the React code imports `projects.json`.
+`main.js` imports the course list from [src/data/classes.json](src/data/classes.json). It's plain JavaScript, not React, but Vite lets it import JSON the same way the React code imports `projects.jsonc`.
 
 ### React components
 
@@ -125,13 +125,15 @@ Components can use the site's CSS classes (`btn`, `muted`, `mono`, …) and them
 | Page title, description, and social preview text | The `<head>` of [index.html](index.html) |
 | Roles shown by the typing effect | The `roles` array in [js/main.js](js/main.js) |
 | Classes | [src/data/classes.json](src/data/classes.json) |
-| Project carousel cards | [src/data/projects.json](src/data/projects.json) (see below) |
+| Project carousel cards | [src/data/projects.jsonc](src/data/projects.jsonc) (see below) |
 | Resume | Replace `public/assets/BenPullis-Resume.pdf`, keeping the filename |
 | Headshot | Replace both `public/assets/headshot.jpg` and `public/assets/headshot.webp`. The hero lanyard uses the `.jpg`; the mobile-only About photo uses both. |
 
 ### Project cards
 
-Each object in [src/data/projects.json](src/data/projects.json) becomes one card. The card shows the title, `from`, `dates`, and `skills`; the description and button only show in the popup that opens from **View details** (see [Project popup](#project-popup)). Add or remove objects to change the number of cards. Cards run left to right in file order. The second project starts in front, with the first just to its left. To change which project starts in front, set `START_INDEX` near the top of [src/components/ProjectCarousel.jsx](src/components/ProjectCarousel.jsx) (`0` = first project). Because the carousel is a loop, the last project sits to the left of the first. The grid layout always starts with the first project.
+Each object in [src/data/projects.jsonc](src/data/projects.jsonc) becomes one card. The card shows the title, `from`, `dates`, and `skills`; the description and button only show in the popup that opens from **View details** (see [Project popup](#project-popup)). Add or remove objects to change the number of cards. Cards run left to right in file order. The second project starts in front, with the first just to its left. To change which project starts in front, set `START_INDEX` near the top of [src/components/ProjectCarousel.jsx](src/components/ProjectCarousel.jsx) (`0` = first project). Because the carousel is a loop, the last project sits to the left of the first. The grid layout always starts with the first project.
+
+The file is `.jsonc` (JSON with comments), so you can write `//` and `/* */` comments, comment out a whole project, and leave a trailing comma. Vite doesn't read `.jsonc` on its own; the small `jsonc()` plugin in [vite.config.js](vite.config.js) strips the comments at build time. Everything else is still strict JSON: double-quoted keys and strings, and no other JavaScript.
 
 ```json
 {
@@ -159,7 +161,7 @@ To change the button labels or icons, or to add a new `button` option, edit the 
 
 ### Layout toggle
 
-A **Change Layout** button next to the Projects heading switches between the carousel (the default on every page load) and a grid showing every card at once, in `projects.json` order. The grid uses the same card component. Its cards fit their content (at least 240px tall), and every row is as tall as the tallest one so the grid stays even (on phones, each card is just as tall as its own content). It has 3 columns, dropping to 2 at 900px wide and 1 at 600px; those are the `.project-grid` rules in [src/components/ProjectCarousel.css](src/components/ProjectCarousel.css).
+A **Change Layout** button next to the Projects heading switches between the carousel (the default on every page load) and a grid showing every card at once, in `projects.jsonc` order. The grid uses the same card component. Its cards fit their content (at least 240px tall), and every row is as tall as the tallest one so the grid stays even (on phones, each card is just as tall as its own content). It has 3 columns, dropping to 2 at 900px wide and 1 at 600px; those are the `.project-grid` rules in [src/components/ProjectCarousel.css](src/components/ProjectCarousel.css).
 
 The button is rendered by `ProjectCarousel.jsx` but placed in the `#project-layout-toggle` placeholder beside the `<h2>` in [index.html](index.html), using a React portal. The heading row is a `.section__head`, a wrapper you can reuse to put something just past any section title's line.
 
@@ -167,7 +169,7 @@ The button is rendered by `ProjectCarousel.jsx` but placed in the `#project-layo
 
 In the carousel, clicking a card spins it to the middle, and only clicking its **View details** opens the popup. In the grid, clicking anywhere on a card opens it. Pressing Enter on the focused carousel or a focused grid card opens it too. The popup is `ProjectPopup` in [src/components/ProjectCarousel.jsx](src/components/ProjectCarousel.jsx): a panel over the dimmed page with the title, class, dates, skills, full description, and the link button. It closes with Esc or a click (or tap) anywhere outside the panel.
 
-Round arrows on each side of the panel (or below it on phones), and the left/right arrow keys, step to the previous or next project in `projects.json` order. In carousel mode they wrap around, so both arrows always show, and the carousel spins along behind the popup, so the last project viewed is in front when it closes. In grid mode they don't wrap: the first project has no left arrow and the last has no right arrow.
+Round arrows on each side of the panel (or below it on phones), and the left/right arrow keys, step to the previous or next project in `projects.jsonc` order. In carousel mode they wrap around, so both arrows always show, and the carousel spins along behind the popup, so the last project viewed is in front when it closes. In grid mode they don't wrap: the first project has no left arrow and the last has no right arrow.
 
 Popup styling is the `.project-popup` rules in [src/components/ProjectCarousel.css](src/components/ProjectCarousel.css). The panel's width is the `620px` in `.project-popup__frame`.
 
@@ -289,7 +291,7 @@ Still to do:
 
 - [x] Deploy the site (see [Deployment](#deployment))
 - [ ] Add a screenshot to this README
-- [ ] Fill in the remaining placeholder project cards in [src/data/projects.json](src/data/projects.json)
+- [ ] Fill in the remaining placeholder project cards in [src/data/projects.jsonc](src/data/projects.jsonc)
 - [ ] Add `og:image` and `og:url` meta tags so shared links show a preview image
 - [ ] Add a license
 

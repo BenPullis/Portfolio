@@ -19,6 +19,7 @@ VS Code's "Go Live" / Live Server does **not** work. The source `index.html` loa
 - React renders only inside elements registered in the `islands` map in [src/main.jsx](src/main.jsx). Right now that's just `#project-carousel`. Ben chose islands over a full React conversion, so don't convert the rest of the page unless he asks.
 - No TypeScript, Tailwind, shadcn, or ESLint. They were removed on purpose because they conflicted with `main.css` (shared variable names like `--accent` and `--border`, the CSS reset, and a competing theme system).
 - Static files live in `public/assets/` and are referenced as `assets/...`. `vite.config.js` uses `base: "./"` so the build works from a GitHub Pages subfolder.
+- `src/data/projects.jsonc` has comments in it. Vite only handles `.json` natively, so the `jsonc()` plugin in `vite.config.js` strips comments and trailing commas before parsing. Keep that plugin if the file is ever imported elsewhere, and don't rename the file back to `.json` (the comments would break the build).
 - Theme: `data-theme="dark|light"` on `<html>`, with CSS variables at the top of `main.css`. React components should use those variables (`var(--bg)`, `var(--accent)`, …) and site classes (`btn`, `muted`, `mono`) so they follow the theme.
 
 ## Project carousel: traps to know
@@ -28,13 +29,13 @@ VS Code's "Go Live" / Live Server does **not** work. The source `index.html` loa
   - A plain `:hover` on an element inside a card only affects the slice under the mouse. Trigger hover effects from the whole card with `.circular-carousel__card:hover ...` or `.circular-carousel__card:has(... :hover) ...`.
   - That's also why cards hold no links or buttons: the small cards only show title, meta, and skills, clicking one spins it to the middle, and clicking its "View details" (`onItemClick` now also gets the click event, so `ProjectCarousel` checks the target) or pressing Enter (`onItemActivate`) opens `ProjectPopup`, which is portaled to `document.body` and holds the description and link.
   - Drag-release over a link is suppressed with `preventDefault` in `handleClick`.
-- **Order:** [src/components/ProjectCarousel.jsx](src/components/ProjectCarousel.jsx) passes `ringOrder` (projects.json walked backwards from `START_INDEX`), so the file reads left to right with `projects[START_INDEX]` in front. `START_INDEX` is 1, so the second project starts in front.
+- **Order:** [src/components/ProjectCarousel.jsx](src/components/ProjectCarousel.jsx) passes `ringOrder` (projects.jsonc walked backwards from `START_INDEX`), so the file reads left to right with `projects[START_INDEX]` in front. `START_INDEX` is 1, so the second project starts in front.
 - **Warping:** most of the distortion came from the panorama preset putting the viewer at the center of the ring, not from `curve`. `viewDistance` (currently 2.6) is the main control.
 - Card size: the `CARD_WIDTH` / `CARD_ASPECT` / `SCREEN_MARGIN` constants at the top of `ProjectCarousel.jsx`. Button types: the `BUTTONS` map in the same file (`"try"`, `"code"`, `"soon"`, `"none"`).
 
 ## Content conventions
 
-- **Project descriptions** in [src/data/projects.json](src/data/projects.json) are about 45–60 words in three parts: what it is ("A 3D racing game where…"), a "Features …" sentence, then "Built with …, and deployed to GitHub Pages through GitHub Actions." If a project isn't deployed, end with "with deployment TBD."
+- **Project descriptions** in [src/data/projects.jsonc](src/data/projects.jsonc) are about 45–60 words in three parts: what it is ("A 3D racing game where…"), a "Features …" sentence, then "Built with …, and deployed to GitHub Pages through GitHub Actions." If a project isn't deployed, end with "with deployment TBD."
 - `skills`: an array of short chip labels (languages, tools, techniques), about 3–6.
 - `button`: `"try"` for live demos, `"code"` for a repo link, `"none"` for no button. No button shows if `link` is `""`.
 
@@ -50,5 +51,5 @@ VS Code's "Go Live" / Live Server does **not** work. The source `index.html` loa
 
 - The React restructure and carousel are committed and pushed to `origin/main` (`f579f74`).
 - **Deployment:** GitHub Pages at https://benpullis.github.io/Portfolio/, built and published by `.github/workflows/deploy.yml` on every push to `main`. Pages' Source must be "GitHub Actions"; "Deploy from a branch" serves the raw source, where the `.jsx` and the JSON import in `js/main.js` don't load.
-- 7 of the 14 cards in `projects.json` are still `"Project Title"` placeholders. "This Portfolio Website" is set to `"button": "none"` until it's deployed.
+- 7 of the 14 cards in `projects.jsonc` are still `"Project Title"` placeholders. "This Portfolio Website" is set to `"button": "none"` until it's deployed.
 - `index.html` still has a leftover `<!-- TODO: replace with high school name -->` comment in Education. The name is already filled in, so the comment can go. The README lists other TODOs (license, screenshot, `og:image`).
