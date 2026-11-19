@@ -28,12 +28,12 @@
   },
   {
     "title": "Big Macflation",
-    "description": "Coming Soon",
+    "description": "A scrollable data story comparing Big Mac prices across countries and over time. Features a bump chart of price rankings by year, a zoomable world map of how many Big Macs a day of GDP per capita buys, and a chart of price change after inflation. Built with Svelte, D3.js, and TypeScript, and deployed to GitHub Pages through GitHub Actions.",
     "from": "CSCI 5609 - Visualization",
     "dates": "Fall 2026",
     "skills": ["Svelte", "D3.js", "TypeScript", "Codex"],
-    "button": "soon",
-    "link": ""
+    "button": "try",
+    "link": "https://gidde032.github.io/bigmacflation-5609/"
   },
   {
     "title": "Coming Soon",
