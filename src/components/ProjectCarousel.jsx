@@ -40,7 +40,7 @@ const useCardWidth = () => {
 const BUTTONS = {
   try: { label: "Try Me!", icon: "fa-solid fa-arrow-up-right-from-square" },
   code: { label: "See The Code", icon: "fa-solid fa-code" },
-  soon: { label: "Coming Soon!", icon: "fa-regular fa-clock", disabled: true },
+  soon: { label: "Link To Try Coming Soon!", icon: "fa-regular fa-clock", disabled: true },
 };
 
 // The button for a project, or null when it shouldn't have one.
